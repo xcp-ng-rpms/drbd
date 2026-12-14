@@ -1,6 +1,6 @@
 Name: kmod-drbd
 Summary: Kernel driver for DRBD
-Version: 9.2.21
+Version: 9.3.5
 Release: 1.0%{?dist}
 
 # always require a suitable userland
@@ -34,10 +34,10 @@ BuildRequires: %kernel_module_package_buildreqs
 # on SMAPIv3 in order to be compatible with the current linbit design.
 #
 # Patches generated from this repo/branch:
-# https://github.com/LINBIT/drbd/tree/restore_exact_open_counts_9.2.21
-# with this command: "git format-patch drbd-9.2.21..HEAD~1 --no-signature --no-numbered".
+# https://github.com/LINBIT/drbd/tree/restore_exact_open_counts_9.3.5
+# with this command: "git format-patch drbd-9.3.5..HEAD~1 --no-signature --no-numbered".
 # Dropping the last patch:
-#   - Prepare drbd-9.2.21-xen.1
+#   - Prepare drbd-9.3.5-xen.1
 # because they don't include any useful info (versioning mostly).
 #
 # The official tarballs to use can be found at this link: https://pkg.linbit.com/
@@ -181,6 +181,9 @@ sed -i "s/\# \(global_filter\)[[:space:]]*=.*/\1 = [ \"r|^\/dev\/drbd.*|\" ]/g" 
 rm -rf %{buildroot}
 
 %changelog
+* Mon Dec 14 2026 Alexandre Sollier <alexandre.sollier@vates.tech> - 9.3.5-1.0
+- Update to upstream version 9.3.5
+
 * Fri Nov 27 2026 Alexandre Sollier <alexandre.sollier@vates.tech> - 9.2.21-1.0
 - Update to upstream version 9.2.21
 - Remove patches that were upstreamed since last update:
